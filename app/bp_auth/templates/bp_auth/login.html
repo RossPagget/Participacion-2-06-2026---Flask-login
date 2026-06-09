@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-4">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white text-center">
+        <h4>Iniciar Sesión</h4>
+      </div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="checkbox" name="remember" class="form-check-input" id="remember">
+            <label class="form-check-label" for="remember">Recordarme</label>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Ingresar</button>
+          </div>
+        </form>
+        <hr>
+        <p class="text-center mb-0">
+          ¿No tienes cuenta? <a href="{{ url_for('auth.register') }}">Regístrate</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+# Al final de tu archivo de bp_auth (o el Blueprint que prefieras)
+
+@bp_auth.route("/usuarios")
+@login_required  # Seguridad: solo usuarios logueados pueden ver esta lista
+def listar_usuarios():
+    # Traemos todos los usuarios de la base de datos
+    lista_usuarios = Usuario.query.all()
+    return render_template("bp_auth/usuarios.html", usuarios=lista_usuarios)

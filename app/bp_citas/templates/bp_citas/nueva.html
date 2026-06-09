@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Nueva Cita{% endblock %}
+{% block content %}
+
+<div class="container mt-4">
+  <h1 class="mb-4"><i class="fa-solid fa-calendar-plus"></i> Nueva Cita</h1>
+
+  <form method="POST" class="card p-4 shadow-sm">
+    <div class="mb-3">
+      <label for="fecha" class="form-label"><i class="fa-solid fa-calendar-day"></i> Fecha</label>
+      <input type="date" class="form-control" id="fecha" name="fecha" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="hora" class="form-label"><i class="fa-solid fa-clock"></i> Hora</label>
+      <input type="time" class="form-control" id="hora" name="hora" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="medico_id" class="form-label"><i class="fa-solid fa-user-md"></i> Médico</label>
+      <select class="form-select" id="medico_id" name="medico_id" required>
+        <option value="">-- Seleccionar --</option>
+        {% for m in medicos %}
+        <option value="{{ m.id }}">{{ m.nombre }} - {{ m.especialidad }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="paciente_id" class="form-label"><i class="fa-solid fa-user"></i> Paciente</label>
+      <select class="form-select" id="paciente_id" name="paciente_id" required>
+        <option value="">-- Seleccionar --</option>
+        {% for p in pacientes %}
+        <option value="{{ p.id }}">{{ p.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <button type="submit" class="btn btn-success">
+        <i class="fa-solid fa-save"></i> Guardar
+      </button>
+      <a href="{{ url_for('citas.listar') }}" class="btn btn-secondary">
+        <i class="fa-solid fa-xmark"></i> Cancelar
+      </a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
